@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEBO x HOTA — Twins By Heart</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--purple:#a78bfa;--cyan:#22d3ee;--bg:#050508}
+body{background:var(--bg);color:#fff;font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* --- TOP BAR --- */
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(5,5,8,.7);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff14}
+.top b{font-family:'Archivo Black';letter-spacing:1px}
+.top b i{color:var(--purple);font-style:normal}
+.top div a{font-size:13px;opacity:.7;margin-left:18px}
+.top div a:hover{opacity:1}
+
+/* --- HERO --- */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 20px 40px;position:relative}
+.hero::before{content:"";position:absolute;width:650px;height:650px;background:radial-gradient(circle,#7c3aed55,transparent 60%);top:-100px;left:-100px;filter:blur(40px)}
+.hero::after{content:"";position:absolute;width:650px;height:650px;background:radial-gradient(circle,#06b6d455,transparent 60%);bottom:-100px;right:-100px;filter:blur(40px)}
+.pill{border:1px solid #ffffff2a;background:#ffffff0a;padding:7px 16px;border-radius:100px;font-size:12px;letter-spacing:2px;position:relative;z-index:2}
+.hero h1{font-family:'Archivo Black';font-size:clamp(58px,13vw,140px);line-height:.9;margin:22px 0 10px;position:relative;z-index:2}
+.hero h1 .line1{display:block;color:transparent;-webkit-text-stroke:2px white}
+.hero h1 .line2{display:block;background:linear-gradient(90deg,var(--purple),var(--cyan),var(--purple));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero .sub{max-width:520px;color:#a1a1aa;line-height:1.7;font-size:16px;position:relative;z-index:2}
+.hero .sub b{color:#fff}
+.names{display:flex;gap:14px;margin-top:30px;position:relative;z-index:2;flex-wrap:wrap;justify-content:center}
+.names div{padding:14px 22px;border-radius:16px;font-weight:700;font-size:15px}
+.n1{background:var(--purple);color:#000;transform:rotate(-2deg)}
+.n2{background:var(--cyan);color:#000;transform:rotate(2deg)}
+.scroll{margin-top:45px;font-size:12px;letter-spacing:3px;opacity:.5;animation:bounce 1.8s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* --- MARQUEE --- */
+.marquee{overflow:hidden;white-space:nowrap;border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a;padding:16px 0;background:#0a0a12}
+.marquee span{font-family:'Archivo Black';font-size:22px;padding:0 18px;color:#ffffff22}
+.marquee span b{color:#fff}
+
+/* --- SECTION --- */
+.sec{max-width:1000px;margin:auto;padding:80px 22px}
+.label{font-size:12px;letter-spacing:3px;color:var(--purple);margin-bottom:12px}
+.sec h2{font-family:'Archivo Black';font-size:clamp(32px,6vw,56px);line-height:1.05}
+.sec h2 i{color:var(--cyan);font-style:normal}
+.sec p.desc{color:#a1a1aa;line-height:1.8;margin-top:16px;max-width:650px}
+
+/* TWINS GRID */
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+@media(max-width:650px){.twins{grid-template-columns:1fr}}
+.tcard{border-radius:28px;padding:28px;position:relative;overflow:hidden}
+.tcard h3{font-family:'Archivo Black';font-size:28px;margin-bottom:8px}
+.tcard p{color:#e4e4e7;opacity:.85;line-height:1.6;font-size:14px}
+.tcard .big-num{position:absolute;right:18px;top:10px;font-family:'Archivo Black';font-size:80px;opacity:.15}
+.bebo{background:linear-gradient(160deg,#2e1065,#7c3aed)}
+.hota{background:linear-gradient(160deg,#083344,#06b6d4)}
+.tcard ul{list-style:none;margin-top:18px}
+.tcard ul li{padding:8px 0;border-top:1px solid #ffffff22;font-size:14px}
+.tcard ul li span{opacity:.6}
+
+/* PHILOSOPHY */
+.philo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:30px}
+@media(max-width:650px){.philo{grid-template-columns:1fr}}
+.pbox{border:1px solid #ffffff16;background:#ffffff05;padding:24px;border-radius:22px}
+.pbox h4{font-size:18px;margin-bottom:8px}
+.pbox p{color:#a1a1aa;font-size:14px;line-height:1.6}
+
+/* TIMELINE */
+.timeline{margin-top:36px;border-left:2px solid #ffffff1a;padding-left:22px}
+.t-item{margin-bottom:30px;position:relative}
+.t-item::before{content:"";width:12px;height:12px;background:var(--purple);border-radius:50%;position:absolute;left:-29px;top:4px;box-shadow:0 0 0 5px #a78bfa33}
+.t-item:nth-child(2)::before{background:var(--cyan);box-shadow:0 0 0 5px #22d3ee33}
+.t-item:nth-child(3)::before{background:white;box-shadow:0 0 0 5px #ffffff33}
+.t-item b{font-size:17px}
+.t-item p{color:#a1a1aa;font-size:14px;line-height:1.6;margin-top:4px}
+
+/* QUOTE */
+.quote{margin-top:40px;background:linear-gradient(90deg,#a78bfa22,#22d3ee22);border:1px solid #ffffff1a;padding:32px;border-radius:26px;text-align:center}
+.quote p{font-size:clamp(18px,3vw,26px);font-weight:700;line-height:1.5}
+.quote small{display:block;margin-top:14px;color:#a1a1aa;letter-spacing:2px;font-size:12px}
+
+/* CTA */
+.cta{text-align:center;padding:80px 20px}
+.cta h2{font-family:'Archivo Black';font-size:clamp(40px,9vw,90px);line-height:.95}
+.cta h2 span{color:transparent;-webkit-text-stroke:1.5px var(--purple)}
+.btn{display:inline-block;margin-top:30px;background:#fff;color:#000;padding:16px 34px;border-radius:100px;font-weight:700}
+.btn2{display:inline-block;margin-top:12px;margin-left:10px;border:1px solid #ffffff33;padding:16px 30px;border-radius:100px;font-size:14px}
+footer{text-align:center;padding:30px;color:#52525b;font-size:12px;letter-spacing:1px;border-top:1px solid #ffffff10}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <b>BEBO<i> x </i>HOTA</b>
+  <div><a href="#twins">TWINS</a><a href="#mind">MINDSET</a><a href="#story">STORY</a></div>
+</div>
+
+<section class="hero">
+  <div class="pill">● FIRST PROJECT — GITHUB — 2026</div>
+  <h1><span class="line1">AWAB</span><span class="line2">BEBO</span></h1>
+  <p class="sub">Full name: <b>Awab Moataz Awad Al-Karim.</b><br>
+  But the world knows him by one name: <b>BEBO.</b><br>
+  Medical student. Future doctor. New developer. And one half of an unstoppable duo.</p>
+  <div class="names">
+    <div class="n1">BEBO — The Calm</div>
+    <div class="n2">HOTA — The Fire</div>
+  </div>
+  <div class="scroll">SCROLL ↓ TO MEET THE TWINS</div>
+</section>
+
+<div class="marquee">
+  <span><b>BEBO</b> x HOTA ✦ TWINS BY HEART ✦ NOT BY BLOOD ✦ <b>BEBO</b> x HOTA ✦ TWINS BY HEART ✦ NOT BY BLOOD ✦</span>
+</div>
+
+<section class="sec" id="twins">
+  <div class="label">01 — THE TWINS</div>
+  <h2>TWO NAMES.<br>ONE <i>SOUL.</i></h2>
+  <p class="desc">People ask if we are real twins. We laugh. We didn't come from the same mother, we chose each other. BEBO thinks, HOTA moves. BEBO calms, HOTA pushes. Alone we are good. Together we are dangerous.</p>
+
+  <div class="twins">
+    <div class="tcard bebo">
+      <div class="big-num">01</div>
+      <h3>BEBO</h3>
+      <p>Awab Moataz Awad Al-Karim</p>
+      <ul>
+        <li>🧠 <span>Mind:</span> Deep thinker, quiet power</li>
+        <li>🎓 <span>Path:</span> Medicine — wants to master, not pass</li>
+        <li>💻 <span>Now:</span> Learning code, building his first web</li>
+        <li>✦ <span>Vibe:</span> The calm in the storm</li>
+      </ul>
+    </div>
+    <div class="tcard hota">
+      <div class="big-num">02</div>
+      <h3>HOTA</h3>
+      <p>The Twin. The Brother. The Mirror.</p>
+      <ul>
+        <li>🔥 <span>Mind:</span> Energy, ideas, no fear</li>
+        <li>🎓 <span>Path:</span> Same road, same struggle</li>
+        <li>💻 <span>Role:</span> The one who says “let’s build it now”</li>
+        <li>✦ <span>Vibe:</span> The fire that keeps BEBO moving</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="mind">
+  <div class="label">02 — MINDSET</div>
+  <h2>WE DON'T<br>JUST PASS.</h2>
+  <p class="desc">This website is not about HTML. It's about a promise: we will not just pass exams, we will master what we learn. From physiology to programming.</p>
+  <div class="philo">
+    <div class="pbox"><h4>01 — Understand</h4><p>We don't memorize to forget after the exam. We learn to explain it to anyone in 2 minutes.</p></div>
+    <div class="pbox"><h4>02 — Build</h4><p>Every line of code, every lecture, every late night — we build something real, not just notes.</p></div>
+    <div class="pbox"><h4>03 — Lift Each Other</h4><p>When BEBO falls, HOTA lifts him. When HOTA stops, BEBO pushes him. That's the twin rule.</p></div>
+  </div>
+
+  <div class="quote">
+    <p>“They thought we were twins because we look alike.<br>No — we are twins because we refuse to leave each other behind.”</p>
+    <small>— THE TWIN CODE</small>
+  </div>
+</section>
+
+<section class="sec" id="story">
+  <div class="label">03 — THE STORY</div>
+  <h2>FROM ZERO<br>TO <i>ONE.</i></h2>
+  <div class="timeline">
+    <div class="t-item"><b>Chapter 01 — The Decision</b><p>BEBO opened GitHub for the first time. He didn't know what to do. HOTA said: “Let's make your first repo. Call it My First Project.”</p></div>
+    <div class="t-item"><b>Chapter 02 — The First File</b><p>One file. index.html. One page. But it was live on the internet. Anyone in the world could open it. That feeling is unforgettable.</p></div>
+    <div class="t-item"><b>Chapter 03 — The Future</b><p>This is only the beginning. Next: CSS animations, JavaScript, bigger projects. BEBO x HOTA is just getting started.</p></div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>BEBO<br><span>x HOTA</span><br>FOREVER.</h2>
+  <p style="color:#a1a1aa;margin-top:16px">Twins by heart. Brothers for life. Developers in the making.</p>
+  <br>
+  <a class="btn" href="#">★ Follow BEBO on GitHub</a>
+  <a class="btn2" href="#">Say Hi to HOTA →</a>
+</section>
+
+<footer>MADE WITH ❤️ BY HOTA & BEBO — AWAB MOATAZ AWAD AL-KARIM © 2026</footer>
+
+</body>
+</html>
